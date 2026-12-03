@@ -1,5 +1,5 @@
 let mongoose = require('mongoose');
-let passportLocalMongoose = require('passport-local-mongoose');
+let passportLocalMongoose = require('passport-local-mongoose').default;
 const { MissingPasswordError } = require('passport-local-mongoose/dist/lib/errors');
 
 let userModel = mongoose.Schema({
@@ -29,6 +29,6 @@ let userModel = mongoose.Schema({
 })
 
 let options = ({MissingPasswordError: 'Wrong/Missing Password'});
-User.plugin(passportLocalMongoose, options);
+userModel.plugin(passportLocalMongoose, options);
 
 module.exports = mongoose.model('User', userModel);
