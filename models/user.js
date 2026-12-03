@@ -15,6 +15,12 @@ let userModel = mongoose.Schema({
         trim: true,
         required: 'Password is required'
     },*/
+    email: {
+        type: String,
+        default: '',
+        trim: true,
+        required: 'Email is required'
+    },
     created: {
         type: Date,
         default: Date.now
