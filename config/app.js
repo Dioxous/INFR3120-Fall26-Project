@@ -9,6 +9,7 @@ var passport = require('passport');
 var passportLocal = require('passport-local');
 var localStrategy = passportLocal.Strategy;
 let flash = require('connect-flash');
+let cors = require('cors');
 
 var indexRouter = require('../routes/index');
 var usersRouter = require('../routes/users');
@@ -32,8 +33,14 @@ app.use(session({
   resave: false
 }));
 
+var User = require('../models/user.js');
+
 //initialize flash
 app.use(flash());
+
+//serialize and deserialize user info
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser(User.deserializeUser());
 
 //initialize passport
 app.use(passport.initialize());
