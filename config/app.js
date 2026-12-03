@@ -23,7 +23,17 @@ var mongoDB = mongoose.connection;
 mongoDB.on('error', console.error.bind(console, 'Connection Error'));
 mongoDB.once('open', () => {
   console.log('Connected to MongoDB')
-})
+});
+
+//start session
+app.use(session({
+  secret: 'Somesecret',
+  saveUninitialized: false,
+  resave: false
+}));
+
+//initialize flash
+app.use(flash());
 
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));
