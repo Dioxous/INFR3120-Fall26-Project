@@ -25,7 +25,7 @@ mongoDB.once('open', () => {
   console.log('Connected to MongoDB')
 });
 
-//start session
+//create session
 app.use(session({
   secret: 'Somesecret',
   saveUninitialized: false,
@@ -34,6 +34,10 @@ app.use(session({
 
 //initialize flash
 app.use(flash());
+
+//initialize passport
+app.use(passport.initialize());
+app.use(passport.session());
 
 // view engine setup
 app.set('views', path.join(__dirname, '../views'));
