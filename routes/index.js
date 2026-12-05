@@ -13,7 +13,7 @@ router.get('/login', (req, res, next) => {
         res.render('auth/login', {
             title: 'Login',
             message: req.flash('loginMessage'),
-            username: req.user ? req.user.username: ''
+            username: req.user ? req.user.username:''
         })
     }
     else{
@@ -39,6 +39,20 @@ router.post('/login', (req, res, next) => {
         })
     })(req, res, next)
 })
+
+//get register page
+router.get('/register', (req, res, next) => {
+    if(!req.user){
+        res.render('auth/register', {
+            title: 'Register',
+            message: req.flash('registerMessage'),
+            username: req.user ? req.user.username:''
+        })
+    }
+    else{
+        return res.redirect('/');
+    }
+});
 
 //read all database items and render home page
 router.get('/', async(req, res, next) => {
