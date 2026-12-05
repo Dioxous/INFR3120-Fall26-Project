@@ -54,6 +54,30 @@ router.get('/register', (req, res, next) => {
     }
 });
 
+//register user
+router.post('/register', async(req, res, next) => {
+    try{
+        let newUser = new User({
+        username: req.body.username,
+        //password: req.body.password,
+        email: req.body.email
+        })
+        await User.register(newUser, req.body.password);
+        req.flash('registerMessage', 'Registration Successful');
+        return res.redirect('/login');
+    }
+    catch(err){
+        console.log('Error inserting new user: ', err);
+        if(err.name == 'UserExistError'){
+            req.flash('registerMessage', 'User already exists');
+        }
+        else{
+            req.flash('registerMessage', 'Registration Error');
+        }
+        return res.redirect('auth/register')
+    }
+})
+
 //read all database items and render home page
 router.get('/', async(req, res, next) => {
     try{
