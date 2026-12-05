@@ -21,6 +21,25 @@ router.get('/login', (req, res, next) => {
     }
 });
 
+//authenticating and logging in user
+router.post('/login', (req, res, next) => {
+    passport.authenticate('local', (err, user, info) => {
+        if(err){
+            return next(err);
+        }
+        if(!user){
+            req.flash('loginMessage', 'AuthenticationError');
+            return res.redirect('/login');
+        }
+        req.login(user, (err) => {
+            if(err){
+            return next(err);
+            }
+            return res.redirect('/');
+        })
+    })(req, res, next)
+})
+
 //read all database items and render home page
 router.get('/', async(req, res, next) => {
     try{
