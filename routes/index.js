@@ -1,8 +1,25 @@
 var express = require('express');
 var router = express.Router();
 var mongoose = require('mongoose');
+const passport = require('passport');
+var DB = require('../config/db');
 
 var Bug = require('../models/bug');
+var User = require('../models/user');
+
+//get login page
+router.get('/login', (req, res, next) => {
+    if(!req.user){
+        res.render('auth/login', {
+            title: 'Login',
+            message: req.flash('loginMessage'),
+            username: req.user ? req.user.username: ''
+        })
+    }
+    else{
+        return res.redirect('/');
+    }
+});
 
 //read all database items and render home page
 router.get('/', async(req, res, next) => {
