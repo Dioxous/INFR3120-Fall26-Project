@@ -38,9 +38,10 @@ var User = require('../models/user.js');
 //initialize flash
 app.use(flash());
 
-//serialize and deserialize user info
+//serialize and deserialize user info and create strategy
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
+passport.use(User.createStrategy());
 
 //initialize passport
 app.use(passport.initialize());
