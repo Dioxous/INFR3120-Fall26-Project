@@ -53,7 +53,8 @@ router.post('/add', async(req, res, next) => {
             "appName": req.body.appName,
             "severity": req.body.severity,
             "title": req.body.title,
-            "description": req.body.description
+            "description": req.body.description,
+            "status": req.body.status
         });
 
         Bug.create(newBug).then(() => {res.redirect('/bugs')});
@@ -93,7 +94,8 @@ router.post('/edit/:id', async(req, res, next) => {
             "appName": req.body.appName,
             "severity": req.body.severity,
             "title": req.body.title,
-            "description": req.body.description
+            "description": req.body.description,
+            "status": req.body.status
         })
 
         Bug.findByIdAndUpdate(id, bugUpdated).then(() => {res.redirect('/bugs')})
