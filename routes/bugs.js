@@ -19,7 +19,8 @@ router.get('/', async(req, res, next) => {
         const allBugs = await Bug.find();
         res.render('bugs/all', {
             title: 'Bugs',
-            allBugs: allBugs
+            allBugs: allBugs,
+            username: req.user ? req.user.username:''
         });
     }
     catch(err){
@@ -36,6 +37,7 @@ router.get('/add', async(req, res, next) => {
     try{
         res.render('bugs/add', {
             title: 'Add',
+            username: req.user ? req.user.username:''
         });
     }
     catch(err){
@@ -72,7 +74,8 @@ router.get('/edit/:id', async(req, res, next) => {
         const bugEdit = await Bug.findById(id);
         res.render('bugs/edit', {
             title: 'Edit',
-            Bug: bugEdit
+            Bug: bugEdit,
+            username: req.user ? req.user.username:''
         });
     }
     catch(err){
