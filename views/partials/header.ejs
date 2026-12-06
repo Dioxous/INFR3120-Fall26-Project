@@ -1,27 +1,3 @@
-<!--<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/bootstrap.min.css">
-    <title>
-        <%= title %> - BugMesh
-    </title>
-</head>
-
-<body class="text-bg-dark">
-    <header>
-        <nav class="navbar navbar-expand-lg navbar-light text-bg-primary">
-            <div class="container-fluid">
-                <a class="navbar-brand mx-auto text-white" href="/">
-                    <img class="rounded-circle" src="/images/bugmesh_logo.png" alt="logo" width="50">
-                    BugMesh
-                </a>
-            </div>
-        </nav>
-    </header>-->
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -58,6 +34,18 @@
                         <li class="nav-item">
                             <a class="nav-link text-white" href="/bugs/add"><i class="fa-solid fa-plus"></i> Add Report</a>
                         </li>
+                        <% if(typeof username == 'string' && username){ %>
+                            <li class="nav-item">
+                               <a class="nav-link text-white" href="#"><i class="fa-solid fa-user"></i> Hi, <%= username %></a>
+                            </li>
+                            <li class="nav-item">
+                               <a class="nav-link text-white" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                            </li>
+                        <% } else{%>
+                            <li class="nav-item">
+                               <a class="nav-link text-white" href="/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+                            </li>
+                        <% } %>
                     </ul>
                 </div>
             </div>
