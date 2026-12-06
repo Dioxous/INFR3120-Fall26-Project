@@ -85,7 +85,7 @@ router.get('/logout', (req, res, next) => {
             return next(err);
         }
     })
-    res.redirect('/bugs');
+    res.redirect('/');
 })
 
 //get home page
