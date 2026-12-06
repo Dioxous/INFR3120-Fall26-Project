@@ -13,10 +13,20 @@
           <div class="col-md-2">
             <label for="inputSeverity" class="form-label">Severity</label>
             <select class="form-select" id="inputSeverity" name="severity">
-              <option selected disabled value=""><%= Bug.severity %></option>
-              <option>High</option>
-              <option>Medium</option>
-              <option>Low</option>
+              <!--If statements used to select the correct severity option based on Bug's data-->
+              <% if(Bug.severity == 'High'){ %>
+                <option selected>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+              <% }else if(Bug.severity == 'Medium'){ %>
+                <option>High</option>
+                <option selected>Medium</option>
+                <option>Low</option>
+              <% }else{ %>
+                <option>High</option>
+                <option>Medium</option>
+                <option selected>Low</option>
+              <% } %>
             </select>
           </div>
           <div class="col-md-4">
@@ -24,10 +34,24 @@
             <input type="text" class="form-control" id="inputBugTitle" name="title" value="<%= Bug.title %>" required
               placeholder="Brief description of bug">
           </div>
-          <div class="col-md-10">
+          <div class="col-md-8">
             <label for="inputDescription" class="form-label">Description</label>
-            <textarea class="form-control" id="inputDescription" rows="5" name="description" required
+            <textarea class="form-control" id="inputDescription" rows="3" name="description" required
               placeholder="Detailed description of the bug"><%= Bug.description %></textarea>
+          </div>
+          <div class="col-md-2">
+            <label for="inputStatus" class="form-label">Status</label>
+            <select class="form-select" id="inputStatus" name="status" required>
+              <option selected disabled value="">Choose...</option>
+              <!--If statements used to select the correct status option based on Bug's data-->
+              <% if(Bug.status == 'Active'){ %>
+                <option selected>Active</option>
+                <option>Fixed</option>
+              <% }else{ %>
+                <option>Active</option>
+                <option selected>Fixed</option>
+              <% } %>
+            </select>
           </div>
           <div class="col-md-10">
             <button class="btn btn-primary me-2" type="submit">Submit form</button>
