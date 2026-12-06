@@ -88,22 +88,12 @@ router.get('/logout', (req, res, next) => {
     res.redirect('/bugs');
 })
 
-//read all database items and render home page
-router.get('/', async(req, res, next) => {
-    try{
-        const allBugs = await Bug.find();
-        res.render('index', {
-            title: 'Home',
-            allBugs: allBugs
-        });
-    }
-    catch(err){
-        console.error(err);
-        res.render('error', {
-            error: 'Error on server',
-            title: 'Error'
-        });
-    }
+//get home page
+router.get('/', (req, res, next) => {
+    res.render('index', {
+        title: 'Home',
+        username: req.user ? req.user.username:''
+    })
 });
 
 module.exports = router;
