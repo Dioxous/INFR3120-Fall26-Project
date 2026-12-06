@@ -68,7 +68,7 @@ router.post('/register', async(req, res, next) => {
     }
     catch(err){
         console.log('Error inserting new user: ', err);
-        if(err.name == 'UserExistError'){
+        if(err.name == 'UserExistsError'){
             req.flash('registerMessage', 'User already exists');
         }
         else{
