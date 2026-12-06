@@ -4,7 +4,8 @@ let bugModel = mongoose.Schema({
     appName: String,
     severity: String,
     title: String,
-    description: String
+    description: String,
+    status: String
 },
 {
     Collection: 'bugs'
