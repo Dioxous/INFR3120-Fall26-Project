@@ -33,7 +33,7 @@ router.get('/', async(req, res, next) => {
 });
 
 //get add page
-router.get('/add', async(req, res, next) => {
+router.get('/add', requireAuth, async(req, res, next) => {
     try{
         res.render('bugs/add', {
             title: 'Add',
@@ -69,7 +69,7 @@ router.post('/add', async(req, res, next) => {
 });
 
 //get edit page
-router.get('/edit/:id', async(req, res, next) => {
+router.get('/edit/:id', requireAuth, async(req, res, next) => {
     try{
         const id = req.params.id;
         const bugEdit = await Bug.findById(id);
@@ -110,7 +110,7 @@ router.post('/edit/:id', async(req, res, next) => {
 })
 
 //delete item
-router.get('/delete/:id', async(req, res, next) => {
+router.get('/delete/:id', requireAuth, async(req, res, next) => {
     try{
         let id = req.params.id;
         Bug.deleteOne({_id:id}).then(() => {res.redirect('/bugs')});
