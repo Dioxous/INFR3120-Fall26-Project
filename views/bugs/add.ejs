@@ -25,10 +25,18 @@
             <input type="text" class="form-control" id="inputBugTitle" name="title" required
               placeholder="Brief description of bug">
           </div>
-          <div class="col-md-10">
+          <div class="col-md-8">
             <label for="inputDescription" class="form-label">Description</label>
-            <textarea class="form-control" id="inputDescription" rows="5" name="description" required
+            <textarea class="form-control" id="inputDescription" rows="3" name="description" required
               placeholder="Detailed description of the bug"></textarea>
+          </div>
+          <div class="col-md-2">
+            <label for="inputStatus" class="form-label">Status</label>
+            <select class="form-select" id="inputStatus" name="status" required>
+              <option selected disabled value="">Choose...</option>
+              <option>Active</option>
+              <option>Fixed</option>
+            </select>
           </div>
           <div class="col-md-10">
             <button class="btn btn-primary me-2" type="submit">Submit form</button>
