@@ -13,9 +13,10 @@
         <br>
         <tr>
           <th class="text-center col-2">App Name</th>
-          <th class="text-center col-2">Severity</th>
+          <th class="text-center col-1">Severity</th>
           <th class="text-center col-2">Bug Title</th>
           <th class="text-center col-4">Description</th>
+          <th class="text-center col-1">Status</th>
           <% if(typeof username == 'string' && username){ %>
             <th class="text-center col-2">Actions</th>
           <% } %>
@@ -23,9 +24,10 @@
         <% for(let count = 0; count < allBugs.length; count++){ %>
             <tr>
               <td class="text-center col-2"><%= allBugs[count].appName %></td>
-              <td class="text-center col-2"><%= allBugs[count].severity %></td>
+              <td class="text-center col-1"><%= allBugs[count].severity %></td>
               <td class="text-center col-2"><%= allBugs[count].title %></td>
               <td class="text-center col-4"><%= allBugs[count].description %></td>
+              <td class="text-center col-1"><%= allBugs[count].status %></td>
               <% if(typeof username == 'string' && username){ %>
                 <td class="text-center col-2">
                 <a href="/bugs/edit/<%= allBugs[count]._id %>" class="btn btn-primary btn-sm">Edit</a>
