@@ -10,8 +10,8 @@ var Bug = require('../models/bug');
 router.get('/', async(req, res, next) => {
     try{
         const allBugs = await Bug.find();
-        res.render('index', {
-            title: 'Home',
+        res.render('bugs/all', {
+            title: 'Bugs',
             allBugs: allBugs
         });
     }
@@ -25,7 +25,7 @@ router.get('/', async(req, res, next) => {
 });
 
 //get add page
-router.get('/bugs/add', async(req, res, next) => {
+router.get('/add', async(req, res, next) => {
     try{
         res.render('bugs/add', {
             title: 'Add',
@@ -38,7 +38,7 @@ router.get('/bugs/add', async(req, res, next) => {
 });
 
 //create new database item
-router.post('/bugs/add', async(req, res, next) => {
+router.post('/add', async(req, res, next) => {
     try{
         let newBug = Bug({
             "appName": req.body.appName,
@@ -47,7 +47,7 @@ router.post('/bugs/add', async(req, res, next) => {
             "description": req.body.description
         });
 
-        Bug.create(newBug).then(() => {res.redirect('/')});
+        Bug.create(newBug).then(() => {res.redirect('/bugs')});
     }
     catch(err){
         console.error(err);
@@ -59,7 +59,7 @@ router.post('/bugs/add', async(req, res, next) => {
 });
 
 //get edit page
-router.get('/bugs/edit/:id', async(req, res, next) => {
+router.get('/edit/:id', async(req, res, next) => {
     try{
         const id = req.params.id;
         const bugEdit = await Bug.findById(id);
@@ -75,7 +75,7 @@ router.get('/bugs/edit/:id', async(req, res, next) => {
 })
 
 //update edited item
-router.post('/bugs/edit/:id', async(req, res, next) => {
+router.post('/edit/:id', async(req, res, next) => {
     try{
         let id = req.params.id;
         let bugUpdated = Bug({
@@ -86,7 +86,7 @@ router.post('/bugs/edit/:id', async(req, res, next) => {
             "description": req.body.description
         })
 
-        Bug.findByIdAndUpdate(id, bugUpdated).then(() => {res.redirect('/')})
+        Bug.findByIdAndUpdate(id, bugUpdated).then(() => {res.redirect('/bugs')})
     }
     catch(err){
         console.error(err);
@@ -97,11 +97,11 @@ router.post('/bugs/edit/:id', async(req, res, next) => {
     }
 })
 
-//Delete item
-router.get('/bugs/delete/:id', async(req, res, next) => {
+//delete item
+router.get('/delete/:id', async(req, res, next) => {
     try{
         let id = req.params.id;
-        Bug.deleteOne({_id:id}).then(() => {res.redirect('/')});
+        Bug.deleteOne({_id:id}).then(() => {res.redirect('/bugs')});
     }
     catch(err){
         console.error(err);
