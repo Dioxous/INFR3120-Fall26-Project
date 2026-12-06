@@ -6,6 +6,13 @@ var DB = require('../config/db');
 
 var Bug = require('../models/bug');
 
+function requireAuth(req, res, next){
+    if(!req.isAuthenticated()){
+        return res.redirect('/login');
+    }
+    next();
+}
+
 //get all bugs page
 router.get('/', async(req, res, next) => {
     try{
