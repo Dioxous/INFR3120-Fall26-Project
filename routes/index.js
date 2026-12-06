@@ -35,7 +35,7 @@ router.post('/login', (req, res, next) => {
             if(err){
             return next(err);
             }
-            return res.redirect('/');
+            return res.redirect('/bugs');
         })
     })(req, res, next)
 })
@@ -64,7 +64,7 @@ router.post('/register', async(req, res, next) => {
         })
         await User.register(newUser, req.body.password);
         req.flash('registerMessage', 'Registration Successful');
-        return res.redirect('/login');
+        return res.redirect('/bugs');
     }
     catch(err){
         console.log('Error inserting new user: ', err);
@@ -74,7 +74,7 @@ router.post('/register', async(req, res, next) => {
         else{
             req.flash('registerMessage', 'Registration Error');
         }
-        return res.redirect('auth/register')
+        return res.redirect('/register')
     }
 })
 
@@ -85,7 +85,7 @@ router.get('/logout', (req, res, next) => {
             return next(err);
         }
     })
-    res.redirect('/');
+    res.redirect('/bugs');
 })
 
 //read all database items and render home page
