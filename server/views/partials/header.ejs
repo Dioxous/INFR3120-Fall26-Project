@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/@fortawesome/fontawesome-free/css/all.min.css">
+    <title>
+        <%= title %> - BugMesh
+    </title>
+</head>
+
+<body class="text-bg-dark">
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light text-bg-primary">
+            <div class="container-fluid flex-md-column">
+                <a class="navbar-brand text-white mx-md-auto" href="/">
+                    <img class="rounded-circle" src="/images/bugmesh_logo.png" alt="logo" width="50">BugMesh
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-md-center" id="navbarSupportedContent">
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="/"><i class="fa-solid fa-house"></i> Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-white" href="/bugs"><i class="fa-solid fa-eye"></i> View Reports</a>
+                        </li>
+                        <% if(typeof username == 'string' && username){ %>
+                            <li class="nav-item">
+                               <a class="nav-link text-white" href="#"><i class="fa-solid fa-user"></i> Hi, <%= username %></a>
+                            </li>
+                            <li class="nav-item">
+                               <a class="nav-link text-white" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+                            </li>
+                        <% } else{%>
+                            <li class="nav-item">
+                               <a class="nav-link text-white" href="/login"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+                            </li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>

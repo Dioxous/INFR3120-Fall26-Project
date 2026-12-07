@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+
+  <main class="container py-4 px-4">
+    <div class="col-lg-8 mx-auto text-center">
+      <h1 class="mb-3">Welcome to BugMesh</h1>
+      <p>This site provides users with a list of all reported bugs accross any application (website, mobile app, video game, 
+        etc.), along with associated information. Upon registering/logging in, users can add a report, edit an existing report, 
+        or delete a report:</p>
+
+      <div class="row g-2">
+        <div class="col-md-3">
+          <a type="button" href="/bugs" class="btn btn-primary">View All Reports</a>
+        </div>
+        <div class="col-md-3">
+          <a type="button" href="/bugs/add" class="btn btn-primary">Report a bug</a>
+        </div>
+        <div class="col-md-3">
+          <a type="button" href="/bugs" class="btn btn-primary">Edit a Report</a>
+        </div>
+        <div class="col-md-3">
+          <a type="button" href="/bugs" class="btn btn-primary">Delete a Report</a>
+        </div>
+      </div>
+
+      <p class="mt-3">Each report follows the following schema:</p>
+      <!--List group code from Bootstrap documentation-->
+      <ul class="list-group list-group-flush text-start">
+        <li class="list-group-item bg-transparent text-white">App Name: The name of the application where the bug was found</li>
+        <li class="list-group-item bg-transparent text-white">Severity: How severe the bug is (High, Medium, Low)</li>
+        <li class="list-group-item bg-transparent text-white">Bug Title: A brief title of the bug</li>
+        <li class="list-group-item bg-transparent text-white">Description: A detailed description of the bug</li>
+        <li class="list-group-item bg-transparent text-white">Status: The current status of the bug (Active or Fixed)</li>
+      </ul>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
