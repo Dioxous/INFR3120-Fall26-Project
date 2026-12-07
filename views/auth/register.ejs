@@ -1,5 +1,5 @@
 <%- include('../partials/header') %>
-<main class="container">
+<main class="container py-4">
     <!--Message Area-->
     <% if(message.length > 0) {%>
         <div class="alter alter-danger">
@@ -8,10 +8,10 @@
     <% } %>
     <div class="row">
         <div class="offset-md-4 col-md-4">
-            <h1>Please Register</h1>
+            <h1 class="text-center">Please Register</h1>
             <form method="post" autocomplete="off">
                 <fieldset class="form-group">
-                    <!--username,password,displayName,email-->
+                    <!--username-->
                     <label for="username"></label>
                     <input type="text" class="form-control"
                     name="username" 
@@ -19,7 +19,7 @@
                     id="username" required autofocus>
                 </fieldset>
                 <fieldset class="form-group">
-                    <!--username,password,displayName,email-->
+                    <!--password-->
                     <label for="password"></label>
                     <input type="password" class="form-control"
                     name="password" 
@@ -27,26 +27,19 @@
                     id="password" required>
                 </fieldset>
                 <fieldset class="form-group">
-                    <!--username,password,displayName,email-->
+                    <!--email-->
                     <label for="email"></label>
                     <input type="email" class="form-control"
                     name="email" 
                     placeholder="Enter the email"
                     id="email" required autofocus>
                 </fieldset>
-                <fieldset class="form-group">
-                    <!--username,password,displayName,email-->
-                    <label for="displayName">
-                    <input type="text" class="form-control"
-                    name="displayName" 
-                    placeholder="Enter the displayName"
-                    id="displayName" required>
-                </fieldset>
+                 <p class="text-center mt-3">or <a href="/login" class="link-info">Login Here</a></p>
                 <fieldset class="form-group text-right">
-                    <input type="submit" class="btn btn-success"
+                    <input type="submit" class="btn btn-primary me-2"
                     value="Register">
                     <a href="/">
-                    <input type="button" class="btn btn-warning"
+                    <input type="button" class="btn btn-danger"
                     value="Cancel">
                     </a>
                     
